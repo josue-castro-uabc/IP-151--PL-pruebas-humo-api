@@ -9,9 +9,53 @@
   "item": [
     {
       "name": "New Request",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Verificar que la respuesta 200\", function () {\r",
+              "    pm.response.to.have.status(200);\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Tiempo de respuesta es menor a 1 segundo\", function () {\r",
+              "    pm.expect(pm.response.responseTime).to.be.below(1000);\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Body no está vacío\", function () {\r",
+              "    pm.expect(pm.response.text().length > 0).to.be.true;\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Verificar presencia de Content-Type\", function () {\r",
+              "    pm.response.to.have.header(\"Content-Type\");\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Tamaño de respuesta es menor a 1.5 KB\", function () {\r",
+              "    pm.expect(pm.response.responseSize).to.be.below(1500);\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
       "request": {
         "method": "GET",
-        "header": []
+        "header": [],
+        "url": {
+          "raw": "https://buggy.justtestit.org/make/ckl2phsabijs71623vk0",
+          "protocol": "https",
+          "host": [
+            "buggy",
+            "justtestit",
+            "org"
+          ],
+          "path": [
+            "make",
+            "ckl2phsabijs71623vk0"
+          ]
+        }
       },
       "response": []
     }
